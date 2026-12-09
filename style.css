@@ -302,3 +302,42 @@ footer { background:#090c09; color:white; padding:60px 5vw 28px; display:grid; g
 }
 
 .gallery-item { margin: 0; }
+
+/* Film fixer page */
+.page-hero { background: var(--green-dark); color: white; padding: 170px 5vw 100px; position: relative; overflow: hidden; }
+.page-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 82% 20%, rgba(39,168,74,.28), transparent 34%); pointer-events: none; }
+.page-hero-inner { position: relative; z-index: 1; max-width: var(--max); margin: auto; }
+.page-hero h1 { font-size: clamp(46px, 8vw, 104px); }
+.nav a[aria-current="page"]::after { width: 100%; }
+
+.fixer-services { max-width: none; background: #fff; }
+.fixer-services > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.fixer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 45px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.fixer-card { padding: 30px 28px 34px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.fixer-card span { color: var(--green); font-size: 12px; font-weight: 800; }
+.fixer-card h3 { font-size: 22px; margin: 12px 0 8px; }
+.fixer-card p { margin: 0; color: #555850; }
+
+.facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.fact { border-top: 2px solid var(--green); padding-top: 20px; min-width: 0; }
+.fact h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+.fact p { margin: 0; font-family: "Manrope", sans-serif; font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; }
+
+.fixer-experience { background: #111510; color: white; padding: 110px 5vw; }
+.fixer-experience-inner { max-width: var(--max); margin: auto; }
+.experience-list { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.14); }
+.experience-list li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 30px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+.experience-list strong { font-family: "Manrope", sans-serif; font-size: 22px; }
+.experience-list span { color: rgba(255,255,255,.7); }
+.experience-list a { color: var(--gold); border-bottom: 1px solid var(--gold); }
+
+.service-item h3 a { border-bottom: 2px solid var(--green); padding-bottom: 2px; }
+.service-item h3 a:hover { color: var(--green); }
+
+@media (max-width: 800px) {
+  .page-hero { padding: 130px 6vw 70px; }
+  .fixer-grid, .facts-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts-grid { gap: 28px; }
+  .fixer-experience { padding: 80px 6vw; }
+  .experience-list li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
