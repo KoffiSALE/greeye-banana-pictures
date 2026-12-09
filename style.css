@@ -120,14 +120,6 @@ h2 { font-size:clamp(38px, 5.2vw, 72px); line-height:1.02; letter-spacing:-.045e
 .film-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
-}
-}
-
-.film-image img {
-  width: 100%;
-  height: 100%;
   object-fit: contain;
   display: block;
 }
@@ -294,3 +286,19 @@ footer { background:#090c09; color:white; padding:60px 5vw 28px; display:grid; g
 .footer-social { margin-top: 14px; color: rgba(255,255,255,.7); }
 .footer-social:empty { display: none; }
 .footer-social a:hover { color: var(--gold); }
+
+/* Readability and phone-width fixes */
+.section-head p { color: var(--muted); }
+.work .section-head p { color: rgba(255,255,255,.6); }
+
+.intro-grid > *, .services-grid > *, .contact-grid > * { min-width: 0; }
+.contact-details a, .contact-copy, .footer-brand p { overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  .intro-grid, .services-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-details { font-size: clamp(15px, 4.7vw, 22px); }
+  .film-card.large .film-image, .film-card.wide .film-image, .film-image { min-height: 0; }
+  .footer-brand img { max-width: 100%; }
+}
+
+.gallery-item { margin: 0; }
