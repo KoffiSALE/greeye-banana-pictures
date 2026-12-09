@@ -1,0 +1,7 @@
+# Addresses left over from the old WordPress site, sent to the homepage
+/index.php            /   301
+/index.php/*          /   301
+/feed                 /   301
+/comments/feed        /   301
+# Browsers and crawlers ask for this by default
+/favicon.ico          /assets/greeye-logo.png   200
