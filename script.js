@@ -13,6 +13,32 @@ document.querySelectorAll(".nav a").forEach(link => {
   });
 });
 
+// Escape CMS text before placing it in HTML or in an attribute.
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Only link out to real web addresses.
+function isWebUrl(value) {
+  return /^https?:\/\//i.test(String(value || "").trim());
+}
+
+function socialLinksHTML(company) {
+  const links = [
+    ["Instagram", company.instagram],
+    ["YouTube", company.youtube]
+  ].filter(([, url]) => isWebUrl(url));
+
+  return links
+    .map(([label, url]) => `<a href="${esc(url.trim())}" target="_blank" rel="noopener">${label}</a>`)
+    .join("");
+}
+
 async function loadCMSContent() {
   try {
     const [companyRes, filmsRes, newsRes, galleryRes] = await Promise.all([
@@ -49,13 +75,20 @@ async function loadCMSContent() {
 
     // Contact information
     const contactDetails = document.querySelector(".contact-details");
+    const socials = socialLinksHTML(company);
 
     if (contactDetails) {
       contactDetails.innerHTML = `
-        <a href="mailto:${company.email}">${company.email}</a>
-        <a href="tel:${(company.phone || "").replace(/\s/g, "")}">${company.phone}</a>
-        <p>${company.location}</p>
+        <a href="mailto:${esc(company.email)}">${esc(company.email)}</a>
+        <a href="tel:${esc((company.phone || "").replace(/\s/g, ""))}">${esc(company.phone)}</a>
+        <p>${esc(company.location)}</p>
+        ${socials ? `<div class="social-links">${socials}</div>` : ""}
       `;
+    }
+
+    const footerSocial = document.querySelector(".footer-social");
+    if (footerSocial) {
+      footerSocial.innerHTML = socials;
     }
 
     // Films
@@ -74,20 +107,39 @@ async function loadCMSContent() {
         card.className = `film-card ${sizeClass}`;
 
         const imageClass = `image-${index + 1}`;
+        const title = film.title || "";
+        const festivals = (Array.isArray(film.festivals) ? film.festivals : [])
+          .map(item => String(item || "").trim())
+          .filter(Boolean);
+
+        const details = [
+          ["Year", film.year],
+          ["Director", film.director],
+          ["Festivals", festivals.join(", ")]
+        ]
+          .filter(([, value]) => String(value || "").trim())
+          .map(([label, value]) => `<li><span>${label}</span> ${esc(String(value).trim())}</li>`)
+          .join("");
 
         card.innerHTML = `
           <div class="film-image ${imageClass}">
             ${
               film.poster
-                ? `<img src="${film.poster}" alt="${film.title} poster">`
+                ? `<img src="${esc(film.poster)}" alt="${esc(title ? `${title} film poster` : "Film poster")}" loading="lazy" decoding="async">`
                 : ""
             }
-            <span class="film-type">${film.type || "FILM"}</span>
+            <span class="film-type">${esc(film.type || "FILM")}</span>
           </div>
 
           <div class="film-meta">
-            <h3>${film.title || ""}</h3>
-            <p>${film.synopsis || ""}</p>
+            <h3>${esc(title)}</h3>
+            <p>${esc(film.synopsis || "")}</p>
+            ${details ? `<ul class="film-details">${details}</ul>` : ""}
+            ${
+              isWebUrl(film.trailer)
+                ? `<a class="film-trailer" href="${esc(film.trailer.trim())}" target="_blank" rel="noopener">Watch trailer →</a>`
+                : ""
+            }
           </div>
         `;
 
@@ -108,13 +160,13 @@ async function loadCMSContent() {
         card.innerHTML = `
           ${
             article.image
-              ? `<img src="${article.image}" alt="${article.title || "News"}">`
+              ? `<img src="${esc(article.image)}" alt="${esc(article.title || "News")}" loading="lazy" decoding="async">`
               : ""
           }
           <div class="news-meta">
-            <p class="news-date">${article.date || ""}</p>
-            <h3>${article.title || ""}</h3>
-            <p>${article.summary || ""}</p>
+            <p class="news-date">${esc(article.date || "")}</p>
+            <h3>${esc(article.title || "")}</h3>
+            <p>${esc(article.summary || "")}</p>
           </div>
         `;
 
@@ -135,12 +187,12 @@ async function loadCMSContent() {
         card.innerHTML = `
           ${
             item.image
-              ? `<img src="${item.image}" alt="${item.title || "Gallery image"}">`
+              ? `<img src="${esc(item.image)}" alt="${esc(item.title || item.caption || "Gallery image")}" loading="lazy" decoding="async">`
               : ""
           }
           ${
             item.caption
-              ? `<figcaption>${item.caption}</figcaption>`
+              ? `<figcaption>${esc(item.caption)}</figcaption>`
               : ""
           }
         `;

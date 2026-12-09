@@ -236,3 +236,61 @@ footer { background:#090c09; color:white; padding:60px 5vw 28px; display:grid; g
     grid-template-columns: 1fr;
   }
 }
+
+/* Film details, trailer link and social links */
+.film-details {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.78);
+  font-size: 14px;
+}
+
+.film-details li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.film-details span {
+  color: rgba(255,255,255,.45);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding-top: 3px;
+}
+
+.film-trailer {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 3px;
+}
+
+.film-trailer:hover { color: var(--white); border-color: var(--white); }
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.contact-details .social-links { margin-top: 6px; }
+.social-links a { border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+.contact-details .social-links a:hover { text-decoration: none; opacity: .7; }
+
+.footer-social { margin-top: 14px; color: rgba(255,255,255,.7); }
+.footer-social:empty { display: none; }
+.footer-social a:hover { color: var(--gold); }
