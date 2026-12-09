@@ -28,6 +28,12 @@ function isWebUrl(value) {
   return /^https?:\/\//i.test(String(value || "").trim());
 }
 
+// A link to a page on this site ("/news/...") or to a real web address.
+function isPageLink(value) {
+  const link = String(value || "").trim();
+  return isWebUrl(link) || (link.startsWith("/") && !link.startsWith("//"));
+}
+
 // Serve site images through Netlify's image resizer so phones get light files.
 function sized(url, width) {
   const path = String(url || "").trim();
@@ -179,8 +185,17 @@ async function loadCMSContent() {
           }
           <div class="news-meta">
             <p class="news-date">${esc(article.date || "")}</p>
-            <h3>${esc(article.title || "")}</h3>
+            <h3>${
+              isPageLink(article.link)
+                ? `<a href="${esc(article.link.trim())}">${esc(article.title || "")}</a>`
+                : esc(article.title || "")
+            }</h3>
             <p>${esc(article.summary || "")}</p>
+            ${
+              isPageLink(article.link)
+                ? `<a class="news-more" href="${esc(article.link.trim())}">Read the article →</a>`
+                : ""
+            }
           </div>
         `;
 
