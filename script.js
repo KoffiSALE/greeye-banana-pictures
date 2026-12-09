@@ -28,6 +28,20 @@ function isWebUrl(value) {
   return /^https?:\/\//i.test(String(value || "").trim());
 }
 
+// Serve site images through Netlify's image resizer so phones get light files.
+function sized(url, width) {
+  const path = String(url || "").trim();
+  if (!path.startsWith("/") || path.startsWith("//") || /\.svg$/i.test(path)) return path;
+  return `/.netlify/images?url=${encodeURIComponent(path)}&w=${width}&q=75`;
+}
+
+function imgAttrs(url, sizes) {
+  const path = String(url || "").trim();
+  if (sized(path, 1) === path) return `src="${esc(path)}"`;
+  const set = [480, 900, 1400].map(w => `${sized(path, w)} ${w}w`).join(", ");
+  return `src="${esc(sized(path, 900))}" srcset="${esc(set)}" sizes="${sizes}"`;
+}
+
 function socialLinksHTML(company) {
   const links = [
     ["Instagram", company.instagram],
@@ -125,7 +139,7 @@ async function loadCMSContent() {
           <div class="film-image ${imageClass}">
             ${
               film.poster
-                ? `<img src="${esc(film.poster)}" alt="${esc(title ? `${title} film poster` : "Film poster")}" loading="lazy" decoding="async">`
+                ? `<img ${imgAttrs(film.poster, "(max-width: 800px) 92vw, 600px")} alt="${esc(title ? `${title} film poster` : "Film poster")}" loading="lazy" decoding="async">`
                 : ""
             }
             <span class="film-type">${esc(film.type || "FILM")}</span>
@@ -160,7 +174,7 @@ async function loadCMSContent() {
         card.innerHTML = `
           ${
             article.image
-              ? `<img src="${esc(article.image)}" alt="${esc(article.title || "News")}" loading="lazy" decoding="async">`
+              ? `<img ${imgAttrs(article.image, "(max-width: 800px) 92vw, 400px")} alt="${esc(article.title || "News")}" loading="lazy" decoding="async">`
               : ""
           }
           <div class="news-meta">
@@ -187,7 +201,7 @@ async function loadCMSContent() {
         card.innerHTML = `
           ${
             item.image
-              ? `<img src="${esc(item.image)}" alt="${esc(item.title || item.caption || "Gallery image")}" loading="lazy" decoding="async">`
+              ? `<img ${imgAttrs(item.image, "(max-width: 800px) 92vw, 400px")} alt="${esc(item.title || item.caption || "Gallery image")}" loading="lazy" decoding="async">`
               : ""
           }
           ${
